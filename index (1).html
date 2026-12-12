@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UC AI Discovery Engine — Post-Service Scope & 90-Day Roadmap Tester</title>
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --navy: #182742;
+      --teal: #177e89;
+      --teal-soft: #e8f5f7;
+      --amber: #c67d22;
+      --amber-soft: #fdf4e7;
+      --text: #2d3440;
+      --muted: #646e7d;
+      --border: #dce2ea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 20px 28px;
+      border-bottom: 4px solid var(--teal);
+    }
+    header h1 { margin: 0 0 6px; font-size: 22px; }
+    header p { margin: 0; color: #cbd5e1; font-size: 13.5px; }
+    main {
+      max-width: 1180px;
+      margin: 22px auto;
+      padding: 0 20px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(24, 39, 66, 0.05);
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: var(--navy);
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    button:hover { border-color: var(--teal); background: var(--teal-soft); }
+    button.primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+      padding: 9px 16px;
+      font-size: 13px;
+    }
+    button.primary:hover { background: #12666f; }
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin: 10px 0 4px;
+      color: var(--navy);
+    }
+    select, input[type="text"], textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+    textarea { min-height: 62px; resize: vertical; }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--teal-soft);
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+    .badge.warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .milestone {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 8px;
+      padding: 11px 13px;
+      margin-top: 10px;
+      background: #fcfdfe;
+    }
+    .milestone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 13.5px;
+    }
+    .milestone small { color: var(--muted); display: block; margin-top: 4px; }
+    .milestone p { margin: 6px 0 0; font-size: 12.5px; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      overflow-x: auto;
+      max-height: 240px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>UC AI Discovery Engine — Workflow & Scope Tester</h1>
+    <p>Test post-service scope structuring, 30 / 60 / 90-day maintenance roadmaps, restraint guardrails, and exportable AI evidence logs</p>
+  </header>
+
+  <main>
+    <div>
+      <div class="card">
+        <h2>1. Post-Service Scope Input</h2>
+        <div class="presets">
+          <button type="button" onclick="loadPreset('ac')">Split AC Deep Service</button>
+          <button type="button" onclick="loadPreset('clean')">Deep Home Cleaning</button>
+          <button type="button" onclick="loadPreset('ro')">RO & Appliance Repair</button>
+          <button type="button" onclick="loadPreset('sparse')">Sparse Notes Edge Case</button>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="city">City</label>
+            <input id="city" type="text" value="Bengaluru" />
+          </div>
+          <div>
+            <label for="category">Service Category</label>
+            <select id="category">
+              <option value="AC Service & Repair">AC Service & Repair</option>
+              <option value="Deep Home Cleaning">Deep Home Cleaning</option>
+              <option value="Appliance & RO Care">Appliance & RO Care</option>
+              <option value="General Home Care">General Home Care</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="completed">Completed Scope (Done in This Visit)</label>
+        <textarea id="completed"></textarea>
+
+        <label for="pending">Pending / Follow-Up Watch Items</label>
+        <textarea id="pending"></textarea>
+
+        <label for="excluded">Out-of-Scope / Exclusions</label>
+        <textarea id="excluded"></textarea>
+
+        <div class="actions">
+          <button type="button" class="primary" onclick="runDiscoveryEngine()">Run Discovery Engine</button>
+          <button type="button" onclick="copyEvidenceJson()">Copy Evidence JSON</button>
+          <button type="button" onclick="downloadEvidenceJson()">Download .JSON Log</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <span class="badge" id="guardrailBadge">READY</span>
+        <h2>2. Structured Scope & 30 / 60 / 90-Day Roadmap</h2>
+        <div id="scopeSummary"></div>
+        <div id="roadmapList"></div>
+      </div>
+
+      <div class="card">
+        <h2>3. Session AI Evidence Log</h2>
+        <pre id="evidenceOutput">[]</pre>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const PRESETS = {
+      ac: {
+        city: "Bengaluru",
+        category: "AC Service & Repair",
+        completed: "Foam-jet wash of indoor cooling coil, outdoor condenser wash, and drain pipe flush completed.",
+        pending: "Verify cooling performance under afternoon peak load and monitor drain line flow.",
+        excluded: "Refrigerant gas top-up, PCB repair, and electrical wiring outside base service."
+      },
+      clean: {
+        city: "Mumbai",
+        category: "Deep Home Cleaning",
+        completed: "Floor scrubbing, bathroom descaling, and kitchen exterior degreasing completed.",
+        pending: "Check grout drying and note any missed corner touch-ups within 15 days.",
+        excluded: "Inside-fridge/oven cleaning, high ceiling reach, and paint stain removal."
+      },
+      ro: {
+        city: "Hyderabad",
+        category: "Appliance & RO Care",
+        completed: "Diagnostic check and sediment/carbon pre-filter replacement completed; TDS verified.",
+        pending: "Monitor water taste, flow rate, and filter pressure over the next 2–6 weeks.",
+        excluded: "RO membrane replacement or electrical adapter repair unless separately approved."
+      },
+      sparse: {
+        city: "Pune",
+        category: "General Home Care",
+        completed: "Service completed.",
+        pending: "",
+        excluded: ""
+      }
+    };
+
+    const evidenceLog = [];
+
+    function loadPreset(key) {
+      const p = PRESETS[key];
+      document.getElementById("city").value = p.city;
+      document.getElementById("category").value = p.category;
+      document.getElementById("completed").value = p.completed;
+      document.getElementById("pending").value = p.pending;
+      document.getElementById("excluded").value = p.excluded;
+      runDiscoveryEngine();
+    }
+
+    function buildRoadmap(category, completed, pending, excluded) {
+      const sparseInput = completed.trim().length < 25 || !excluded.trim();
+      const milestones = [
+        {
+          window: "Day +15",
+          title: "Post-Visit Scope & Quality Check",
+          action: pending.trim() || "Confirm smooth operation and log any immediate follow-up notes.",
+          why: "Separates post-service verification from new paid bookings.",
+          tag: "Scope Clarity Check"
+        },
+        {
+          window: "Day +45",
+          title: "Mid-Quarter Preventive Check",
+          action: category === "AC Service & Repair"
+            ? "Clean indoor mesh filters and inspect drain pipe before dust/heat builds."
+            : category === "Deep Home Cleaning"
+            ? "Refresh soft furnishings (sofa/mattress) and check high-touch kitchen zones."
+            : "Inspect filter/wear parts and check for early performance drift.",
+          why: "Prevents gradual buildup from turning into an urgent breakdown.",
+          tag: "Preventive Care"
+        },
+        {
+          window: "Day +90",
+          title: "90-Day Scheduled Maintenance Review",
+          action: `Review ${category} health and plan next scheduled check with prior scope context pre-filled.`,
+          why: "Turns one-off service visits into predictable 90-day household upkeep.",
+          tag: "90-Day Repeat Window"
+        }
+      ];
+      return { milestones, sparseInput };
+    }
+
+    function runDiscoveryEngine() {
+      const city = document.getElementById("city").value.trim() || "Unspecified";
+      const category = document.getElementById("category").value;
+      const completed = document.getElementById("completed").value.trim();
+      const pending = document.getElementById("pending").value.trim();
+      const excluded = document.getElementById("excluded").value.trim();
+
+      const { milestones, sparseInput } = buildRoadmap(category, completed, pending, excluded);
+      const badge = document.getElementById("guardrailBadge");
+
+      if (sparseInput) {
+        badge.textContent = "GUARDRAIL: SPARSE SCOPE INPUT FLAGGED";
+        badge.className = "badge warn";
+      } else {
+        badge.textContent = "GUARDRAIL: EXPLICIT SCOPE BOUNDARY VERIFIED";
+        badge.className = "badge";
+      }
+
+      document.getElementById("scopeSummary").innerHTML = `
+        <p><strong>Done:</strong> ${escapeHtml(completed || "Not specified")}</p>
+        <p><strong>Pending:</strong> ${escapeHtml(pending || "None logged")}</p>
+        <p><strong>Out of Scope:</strong> ${escapeHtml(excluded || "Not specified — add exclusions to prevent scope disputes")}</p>
+      `;
+
+      document.getElementById("roadmapList").innerHTML = milestones.map(m => `
+        <div class="milestone">
+          <div class="milestone-top">
+            <span>${m.window} — ${escapeHtml(m.title)}</span>
+            <span>${escapeHtml(m.tag)}</span>
+          </div>
+          <p>${escapeHtml(m.action)}</p>
+          <small>Why it matters: ${escapeHtml(m.why)}</small>
+        </div>
+      `).join("");
+
+      const entry = {
+        timestamp: new Date().toISOString(),
+        city,
+        category,
+        scope_input: { completed, pending, excluded },
+        guardrail_status: sparseInput ? "WARN_SPARSE_SCOPE_BOUNDARY" : "PASS_EXPLICIT_SCOPE_BOUNDARY",
+        roadmap_count: milestones.length,
+        milestones
+      };
+      evidenceLog.push(entry);
+      document.getElementById("evidenceOutput").textContent = JSON.stringify(evidenceLog, null, 2);
+    }
+
+    function copyEvidenceJson() {
+      const text = document.getElementById("evidenceOutput").textContent;
+      navigator.clipboard?.writeText(text);
+    }
+
+    function downloadEvidenceJson() {
+      const text = document.getElementById("evidenceOutput").textContent;
+      const blob = new Blob([text], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "uc_ai_discovery_evidence_log.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    loadPreset("ac");
+  </script>
+</body>
+</html>
